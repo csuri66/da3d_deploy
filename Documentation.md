@@ -12,9 +12,9 @@ A CUDA–Python–PyTorch verzióhármas érzékeny a kompatibilitásra, ezért 
 
 Amennyiben a Docker image alapjául szolgáló operációs rendszer megfelel a fenti verziónak, az image egy egyszerű `docker build` paranccsal elkészíthető.
 
-Az image elkészítése előtt le kell tölteni a Github repóban található súlyokat (cspnext-s_imagenet_600e_channel-4.pth, depth_pretrained_v99_channel-4.pth, dla34-ba72cf86-base_layer_channel-4.pth) és a konkrét checkpointot (epoch_125.pth, ebből pontosan a DA3D* nevű modellnél található súlyt kell letölteni.) (https://github.com/jiayisong/DA3D). Az első három súlyfájlt a model_weight mappába kell elhelyezni, az epoch_125.pth fájlt pedig a /work_dirs/TableVI_line2 mappába.  A `worker.py` fájlban előre konfigurálható az AMQP kommunikációhoz tartozó hálózat, de ez a build után, a konténerbe belépve is módosítható.
+Az image elkészítése előtt le kell tölteni a Github repóban található súlyokat (cspnext-s_imagenet_600e_channel-4.pth, depth_pretrained_v99_channel-4.pth, dla34-ba72cf86-base_layer_channel-4.pth) és a konkrét checkpointot (epoch_125.pth, ebből pontosan a DA3D* nevű modellnél található súlyt kell letölteni.) (https://github.com/jiayisong/DA3D). Az első három súlyfájlt a model_weight mappába kell elhelyezni, az epoch_125.pth fájlt pedig a /work_dirs/TableVI_line2 mappába.  A `worker.py` fájlban előre konfigurálható az AMQP kommunikációhoz tartozó hálózat, de ez a build után, a konténerbe belépve is módosítható. A másik opció, hogy az image elkészítése után mountoljuk fel a súlyokat.
 
-> **Megjegyzés:** Az image buildelése jelentős időt vehet igénybe, mivel a szükséges könyvtárak mérete nagy. Az elkészült image mérete körülbelül 34 GB.
+> **Megjegyzés:** Az image buildelése jelentős időt vehet igénybe, mivel a szükséges könyvtárak mérete nagy. Az elkészült image mérete körülbelül 10 GB.
 
 ---
 
@@ -86,4 +86,4 @@ Ebben a fájlban található a kommunikációhoz és a feldolgozáshoz szükség
 
 ## Egyéb megjegyzések
 
-A `worker.py` tartalmaz további segédfüggvényeket is, amelyek a bejövő képekre képesek kirajzolni a detekciókat. Ezek a jelenlegi verzióban nincsenek aktívan használva, csak emberi validációs célokra készültek.
+A `worker.py` tartalmaz további segédfüggvényeket is, amelyek a bejövő képekre képesek kirajzolni a detekciókat. Ezek a jelenlegi verzióban aktívan használva vannak.
