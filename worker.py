@@ -784,24 +784,24 @@ def on_message(ch, method, properties, body):
             processed_at=datetime.utcnow().isoformat()
         )
         publish_output(ch, output_message)
-        #top_box, top_score, top_label = select_top_score_box(
-            #boxes3d=result.get("bboxes_3d"),
-            #scores=result.get("scores_3d"),
-            #labels=result.get("labels_3d")
-        #)
-        #if top_box is not None:
-            #boxed_image_path = draw_3d_boxes_on_image(
-                #image_path=image_path,
-                #boxes3d=np.asarray([top_box], dtype=np.float32),
-                #cam2img=cam2img,
-                #scores=[top_score] if top_score is not None else None,
-                #labels=[top_label] if top_label is not None else None,
-                #out_path=image_path.replace(".png", "_top1_3d_box.png")
-            #)
-            #print(f"Processed image, saved top-score 3D box image to: {boxed_image_path}")
-        #else:
-            #print("No 3D boxes to draw")
-        #print(f"Processed image, saved boxed image to: {boxed_image_path}")
+        top_box, top_score, top_label = select_top_score_box(
+            boxes3d=result.get("bboxes_3d"),
+            scores=result.get("scores_3d"),
+            labels=result.get("labels_3d")
+        )
+        if top_box is not None:
+            boxed_image_path = draw_3d_boxes_on_image(
+                image_path=image_path,
+                boxes3d=np.asarray([top_box], dtype=np.float32),
+                cam2img=cam2img,
+                scores=[top_score] if top_score is not None else None,
+                labels=[top_label] if top_label is not None else None,
+                out_path=image_path.replace(".png", "_top1_3d_box.png")
+            )
+            print(f"Processed image, saved top-score 3D box image to: {boxed_image_path}")
+        else:
+            print("No 3D boxes to draw")
+        print(f"Processed image, saved boxed image to: {boxed_image_path}")
         if num_infers >= warmup_skips:
             total_infer_time += elapsed
         avg_infer = total_infer_time / max(1, num_infers - warmup_skips) if num_infers >= warmup_skips else 0.0
